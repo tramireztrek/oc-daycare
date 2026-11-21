@@ -37,3 +37,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Large features go through the repo skills: `spec` writes `specs/NN-slug.md` (state `Draft`); `spec-impl` implements only a spec in `Approved` state. The `specs/` folder doesn't exist yet.
 - `specs/.spec-config.yml` (seeded by `spec`) controls auto branch creation and per-step commits.
+
+
+## Code rules
+Follow clean code rules, all the var name have to be in english
