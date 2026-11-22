@@ -122,3 +122,20 @@ export function MegaphoneIcon({ width = 20, height = 20, ...props }: IconProps) 
     </svg>
   );
 }
+
+export function SearchIcon({ width = 18, height = 18, ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 24 24" {...defaultProps} {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.3-4.3" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon({ width = 18, height = 18, ...props }: IconProps) {
+  return (
+    <svg width={width} height={height} viewBox="0 0 24 24" {...defaultProps} strokeWidth={2.2} {...props}>
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  );
+}
