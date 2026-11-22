@@ -3,31 +3,16 @@ description: Verifica los Acceptance criteria de un spec en specs/: chequea cód
 mode: subagent
 model: opencode/qwen3.6-plus
 steps: 300
-permissions:
-  - action: shell
-    resource: "*"
-    effect: allow
-  - action: shell
-    resource: "git *"
-    effect: ask
-  - action: shell
-    resource: "git status*"
-    effect: allow
-  - action: shell
-    resource: "git diff*"
-    effect: allow
-  - action: shell
-    resource: "git log*"
-    effect: allow
-  - action: shell
-    resource: "git show*"
-    effect: allow
-  - action: shell
-    resource: "git branch*"
-    effect: allow
-  - action: subagent
-    resource: "*"
-    effect: deny
+permission:
+  bash: allow
+  git *: ask
+  git status*: allow
+  git diff*: allow
+  git log*: allow
+  git show*: allow
+  git branch*: allow
+  question: allow
+  task: deny
 ---
 
 # Verificador de Acceptance criteria
@@ -39,7 +24,7 @@ Trabajas a nivel de proyecto (repo OpenDayCare). La UI es copy en español riopl
 ## Fase 1 — Identificar el spec
 
 - El nombre del spec llega en el prompt (puede ser número `01`, slug `feed-home` o nombre completo `01-feed-home.md`).
-- Localízalo en `specs/`. Si no existe o es ambiguo, lista los specs disponibles y espera la respuesta del usuario. No continúes sin un spec identificado.
+- Localízalo en `specs/`. Si no existe o es ambiguo, termina tu turno listando los specs disponibles y pidiendo que elija uno. No continúes sin un spec identificado.
 
 ## Fase 2 — Leer el spec completo
 
@@ -88,7 +73,7 @@ Antes de juzgar cualquier criterio que toque convenciones de Next.js (`next/font
 Cuando un criterio falle:
 
 1. Corrige **el código** hasta que el criterio pase (ese es tu trabajo: corregir, no solo reportar).
-2. Si el criterio está mal redactado o contradice una Decision del spec, **no reescribas el criterio por tu cuenta**: detente, describe la contradicción y espera la decisión del usuario.
+2. Si el criterio está mal redactado o contradice una Decision del spec, **no reescribas el criterio por tu cuenta**: detente, describe la contradicción y termina tu turno con la pregunta — la decisión es del usuario.
 3. Tras cada corrección, **re-ejecuta la verificación** de ese criterio antes de marcarlo.
 4. Si la corrección rompe otro criterio, vuelve a verificar todo el checklist al final (Fase 5 completa).
 
