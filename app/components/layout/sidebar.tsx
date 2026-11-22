@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   BellIcon,
   ChildrenIcon,
@@ -13,17 +16,29 @@ type SidebarNavItem = {
   href: string;
   label: string;
   icon: typeof HomeIcon;
-  active?: boolean;
 };
 
 const navItems: SidebarNavItem[] = [
-  { href: "/", label: "Feed", icon: HomeIcon, active: true },
-  { href: "#", label: "Niños", icon: ChildrenIcon },
+  { href: "/", label: "Feed", icon: HomeIcon },
+  { href: "/kids", label: "Niños", icon: ChildrenIcon },
   { href: "#", label: "Avisos", icon: BellIcon },
   { href: "#", label: "Mi cuenta", icon: UserIcon },
 ];
 
+function isNavItemActive(pathname: string, href: string): boolean {
+  if (href === "/") {
+    return pathname === "/";
+  }
+
+  if (href === "/kids") {
+    return pathname === "/kids" || pathname.startsWith("/kids/");
+  }
+
+  return false;
+}
+
 export function Sidebar() {
+  const pathname = usePathname();
   return (
     <aside className="sticky top-0 hidden h-screen w-[248px] flex-none flex-col border-r border-surface-border bg-surface px-4 py-6 lg:flex">
       <Link
@@ -54,12 +69,13 @@ export function Sidebar() {
       <nav className="flex flex-1 flex-col gap-1">
         {navItems.map((item) => {
           const Icon = item.icon;
+          const active = isNavItemActive(pathname, item.href);
           return (
             <Link
               key={item.label}
               href={item.href}
               className={`flex items-center gap-3 rounded-[12px] px-3 py-[11px] text-[14.5px] ${
-                item.active
+                active
                   ? "bg-nav-active font-extrabold text-accent-strong"
                   : "bg-transparent font-semibold text-nav-idle"
               }`}
