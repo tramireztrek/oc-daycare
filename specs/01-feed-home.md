@@ -59,15 +59,15 @@ El resto del contenido (sidebar, "Buenas, Caro", "12 niños · martes 17 jun") e
 
 ## Acceptance criteria
 
-- [ ] `/` carga sin errores en consola.
-- [ ] En desktop (1280px) la captura coincide con el mockup: mismos colores, textos, badges y espaciados.
-- [ ] Fredoka y Nunito se aplican (no hay fallback a Arial en títulos/cuerpo).
-- [ ] Se renderizan los 3 posts con sus badges y contadores correctos.
-- [ ] La foto de la actividad muestra el placeholder punteado, igual al mockup.
-- [ ] A 375px la sidebar está oculta, el contenido ocupa todo el ancho y no hay scroll horizontal.
-- [ ] Ningún link navega a una ruta inexistente (solo "Feed" → `/`, el resto `#`).
-- [ ] Todos los identificadores del código (variables, funciones, componentes, archivos) están en inglés; solo la copy visible de la UI está en español.
-- [ ] `npx tsc --noEmit` sin errores, `npx eslint app` sin errores, `npm run build` OK.
+- [x] `/` carga sin errores en consola.
+- [x] En desktop (1280px) la captura coincide con el mockup: mismos colores, textos, badges y espaciados.
+- [x] Fredoka y Nunito se aplican (no hay fallback a Arial en títulos/cuerpo).
+- [x] Se renderizan los 3 posts con sus badges y contadores correctos.
+- [x] La foto de la actividad muestra el placeholder punteado, igual al mockup.
+- [x] A 375px la sidebar está oculta, el contenido ocupa todo el ancho y no hay scroll horizontal.
+- [x] Ningún link navega a una ruta inexistente (solo "Feed" → `/`, el resto `#`).
+- [x] Todos los identificadores del código (variables, funciones, componentes, archivos) están en inglés; solo la copy visible de la UI está en español.
+- [x] `npx tsc --noEmit` sin errores, `npx eslint app` sin errores, `npm run build` OK.
 
 ## Decisions
 

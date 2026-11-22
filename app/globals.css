@@ -8,8 +8,52 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--nunito);
+
+  /* OpenDayCare palette (from feed.dc.html mockup) */
+  --color-canvas: #F6ECDF;
+  --color-surface: #FFFDF9;
+  --color-surface-border: #ECE0D0;
+  --color-divider: #E7DAC8;
+  --color-divider-soft: #F0E6D8;
+  --color-scrollbar: #E4D6C4;
+
+  --color-ink: #3F362E;
+  --color-ink-body: #4A4038;
+  --color-ink-muted: #A89A8B;
+  --color-ink-subtle: #94887B;
+  --color-ink-soft: #8A7C6D;
+  --color-nav-idle: #6E6359;
+
+  --color-accent: #F2937A;
+  --color-accent-strong: #D9583C;
+  --color-accent-text: #E0654A;
+  --color-accent-edit: #C5503A;
+  --color-accent-from: #F4977E;
+  --color-accent-to: #EE8164;
+  --color-logo-from: #F8C3A8;
+  --color-nav-active: #FBE3D8;
+
+  --color-achievement-bg: #CFEBD8;
+  --color-achievement-ink: #3E9B6C;
+  --color-activity-bg: #C7E7F1;
+  --color-activity-ink: #2E89A6;
+  --color-announcement-bg: #CCD8F4;
+  --color-announcement-ink: #4E72C8;
+
+  --color-avatar-activity-bg: #A9D9E8;
+  --color-avatar-activity-ink: #1F7A93;
+
+  --color-photo-bg: #F4ECE1;
+  --color-photo-border: #DBCDBA;
+  --color-photo-ink: #B0A290;
+
+  --shadow-cta: 0 8px 18px -8px rgba(238, 129, 100, 0.75);
+  --shadow-card: 0 4px 16px -12px rgba(120, 90, 60, 0.5);
+  --shadow-composer: 0 4px 14px -10px rgba(120, 90, 60, 0.4);
+
+  --font-fredoka: var(--fredoka);
+  --font-nunito: var(--nunito);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +66,17 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--nunito), Arial, Helvetica, sans-serif;
+  line-height: normal;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }
