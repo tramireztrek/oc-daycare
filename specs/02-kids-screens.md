@@ -1,6 +1,6 @@
 # SPEC 02 — Pantallas de Niños y Perfil de niño
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-11-22
 > **Objective:** Implementar las pantallas de Niños y Perfil de niño con datos estáticos, replicando los mockups y conectando la navegación Feed → Niños → Perfil con rutas en inglés.
@@ -77,17 +77,17 @@ export type Kid = {
 
 ## Acceptance criteria
 
-- [ ] `/kids` carga sin errores en consola y muestra los 8 niños del mockup con sus nombres, edades, texto de padres vinculados y badge/flecha correspondiente.
-- [ ] Cada tarjeta de `/kids` navega a `/kids/[childId]` usando un slug legible estable.
-- [ ] `/kids/mateo-fernandez` reproduce el contenido del mockup de perfil: datos de Mateo, alerta de alergias/notas, ficha (nacimiento/sala/ingreso), CTA “Resumen del día” y padres Lucía ACTIVA / Diego PENDIENTE.
-- [ ] Los otros 7 slugs de niños renderizan un perfil completo con el mismo formato y datos estáticos coherentes.
-- [ ] “Volver a Niños” en el perfil navega a `/kids`; “Agregar niño”, “Editar”, “Resumen del día” y “Vincular otro padre” apuntan a `#`.
-- [ ] El buscador de `/kids` es visible y estilado como el mockup, pero no filtra resultados.
-- [ ] El sidebar marca “Niños” como activo en `/kids` y `/kids/[childId]`, y “Feed” solo en `/`.
-- [ ] Desde el home `/` se puede navegar a `/kids` mediante el item “Niños” del sidebar.
-- [ ] A 375px no hay scroll horizontal y la sidebar permanece oculta; el contenido se adapta al ancho disponible.
-- [ ] Todos los identificadores de código están en inglés; la copy visible de UI está en español rioplatense.
-- [ ] `npx tsc --noEmit`, `npx eslint app` y `npm run build` pasan sin errores.
+- [x] `/kids` carga sin errores en consola y muestra los 8 niños del mockup con sus nombres, edades, texto de padres vinculados y badge/flecha correspondiente.
+- [x] Cada tarjeta de `/kids` navega a `/kids/[childId]` usando un slug legible estable.
+- [x] `/kids/mateo-fernandez` reproduce el contenido del mockup de perfil: datos de Mateo, alerta de alergias/notas, ficha (nacimiento/sala/ingreso), CTA "Resumen del día" y padres Lucía ACTIVA / Diego PENDIENTE.
+- [x] Los otros 7 slugs de niños renderizan un perfil completo con el mismo formato y datos estáticos coherentes.
+- [x] "Volver a Niños" en el perfil navega a `/kids`; "Agregar niño", "Editar", "Resumen del día" y "Vincular otro padre" apuntan a `#`.
+- [x] El buscador de `/kids` es visible y estilado como el mockup, pero no filtra resultados.
+- [x] El sidebar marca "Niños" como activo en `/kids` y `/kids/[childId]`, y "Feed" solo en `/`.
+- [x] Desde el home `/` se puede navegar a `/kids` mediante el item "Niños" del sidebar.
+- [x] A 375px no hay scroll horizontal y la sidebar permanece oculta; el contenido se adapta al ancho disponible.
+- [x] Todos los identificadores de código están en inglés; la copy visible de UI está en español rioplatense.
+- [x] `npx tsc --noEmit`, `npx eslint app` y `npm run build` pasan sin errores.
 
 ## Decisions
 
