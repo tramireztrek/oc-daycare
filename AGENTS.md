@@ -41,4 +41,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 
 ## Code rules
-Follow clean code rules, all the var name have to be in english
+- Follow clean code: small single-responsibility components/functions, explicit typed props, no `any`, no dead code, avoid premature abstractions.
+- All identifiers (variables, functions, components, files, folders) must be in English. UI copy stays in Spanish (Rioplatense) as defined by mockups.
+- No unnecessary comments. Keep code self-explanatory.
+
+## Component architecture
+- `app/**/page.tsx` files are thin route entries: compose the screen and export route concerns only.
+- Screen composition lives in `app/pages/<screen>/` (e.g. `app/pages/feed/feed-page.tsx`). These modules are page-level UI, not App Router route files.
+- Reusable UI lives in `app/components/`:
+  - `layout/`: global shells, sidebar/nav, shared chrome.
+  - `ui/`: generic primitives (icons, avatars, labels, buttons).
+  - `<feature>/`: reusable feature components (e.g. `feed/post-card.tsx`).
+- Data/types with no UI belong in `lib/`.
+- Extract repeated UI before duplicating it (shell, cards, badges, avatars, icons, prompts).
+
+## Styling
+- Use Tailwind 4 utilities and design tokens defined in `app/globals.css` `@theme`. Do not add `tailwind.config`.
+- Avoid inline styles except truly exceptional justified cases.
+- Preserve the visual fidelity of `references/pantallas/*.dc.html` mockups when implementing/refactoring UI.
