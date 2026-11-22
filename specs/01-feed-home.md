@@ -1,6 +1,6 @@
 # SPEC 01 — Home Feed estático (réplica de feed.dc.html)
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Date:** 2026-11-21
 > **Objective:** Implementar la plantilla `references/pantallas/feed.dc.html` como home `/` de la app, visualmente idéntica y responsive, con datos estáticos y sin autenticación ni base de datos.
 
