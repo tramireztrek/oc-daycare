@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Kid } from "@/lib/kids";
 import { AppShell } from "@/app/components/layout/app-shell";
-import { ChevronRightIcon, PlusIcon, SunIcon } from "@/app/components/ui/icons";
+import { PlusIcon, SunIcon } from "@/app/components/ui/icons";
 
 type KidProfilePageProps = {
   kid: Kid;
