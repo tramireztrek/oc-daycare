@@ -37,6 +37,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Large features go through the repo skills: `spec` writes `specs/NN-slug.md` (state `Draft`); `spec-impl` implements only a spec in `Approved` state. The `specs/` folder doesn't exist yet.
 - `specs/.spec-config.yml` (seeded by `spec`) controls auto branch creation and per-step commits.
+- `/spec-verify <spec>` delega en el subagente `spec-verifier` (`.opencode/agents/spec-verifier.md`): verifica cada Acceptance criterion con evidencia real (`npx tsc --noEmit`, `npx eslint app`, `npm run build`, Playwright contra mockups/`references/screenshots/`, Context7 para Next.js), corrige en código los fallos y marca el checklist `- [x]` / `- [ ]`. Git solo lectura — no hace commits; si un criterio choca con una Decision del spec, reporta y espera.
 
 
 ## Code rules
