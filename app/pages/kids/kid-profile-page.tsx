@@ -10,7 +10,7 @@ type KidProfilePageProps = {
 export function KidProfilePage({ kid }: KidProfilePageProps) {
   return (
     <AppShell>
-      <div className="mx-auto w-full max-w-[820px] px-10 pt-[34px] pb-20">
+      <div className="mx-auto w-full max-w-[820px] px-5 pt-[34px] pb-20 sm:px-10">
         <Link
           href="/kids"
           className="mb-5 flex items-center gap-[7px] text-[14px] font-bold text-ink-subtle"
@@ -31,9 +31,9 @@ export function KidProfilePage({ kid }: KidProfilePageProps) {
           Volver a Niños
         </Link>
 
-        <div className="flex flex-wrap items-start gap-[26px]">
-          <div className="flex min-w-[300px] flex-1 flex-col gap-[18px]">
-            <div className="flex items-center gap-[18px]">
+        <div className="flex flex-col gap-[26px] lg:flex-row lg:items-start">
+          <div className="flex min-w-0 flex-1 flex-col gap-[18px]">
+            <div className="flex flex-wrap items-center gap-[18px]">
               <div
                 className={`flex h-[84px] w-[84px] flex-none items-center justify-center rounded-full font-fredoka text-[34px] font-semibold ${kid.avatarColorClass} ${kid.avatarTextColorClass}`}
               >
@@ -106,7 +106,7 @@ export function KidProfilePage({ kid }: KidProfilePageProps) {
             </div>
           </div>
 
-          <div className="flex w-[300px] flex-none flex-col gap-3.5">
+          <div className="flex w-full flex-none flex-col gap-3.5 lg:w-[300px]">
             <a
               href="#"
               className="flex w-full items-center justify-center gap-[9px] rounded-[14px] bg-ink px-[13px] py-[13px] text-[15px] font-extrabold text-white"

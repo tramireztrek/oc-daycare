@@ -8,8 +8,8 @@ export function KidsPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto w-full max-w-[880px] px-10 pt-[34px] pb-20">
-        <div className="mb-[22px] flex items-end justify-between gap-4">
+      <div className="mx-auto w-full max-w-[880px] px-5 pt-[34px] pb-20 sm:px-10">
+        <div className="mb-[22px] flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="mb-1 text-[12.5px] font-extrabold tracking-[0.8px] text-accent-strong">
               GESTIÓN
@@ -20,7 +20,7 @@ export function KidsPage() {
           </div>
           <a
             href="#"
-            className="flex items-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] px-[18px] py-[11px] text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,0.7)]"
+            className="flex w-full items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] px-[18px] py-[11px] text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,0.7)] sm:w-auto"
           >
             <PlusIcon stroke="#fff" />
             Agregar niño
@@ -43,7 +43,7 @@ export function KidsPage() {
           <span className="h-px flex-1 bg-divider" />
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           {kids.map((kid) => (
             <KidCard key={kid.id} kid={kid} />
           ))}
