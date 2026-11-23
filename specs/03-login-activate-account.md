@@ -1,6 +1,6 @@
 # SPEC 03 — Pantallas de Login y Activar cuenta
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-11-23
 > **Objective:** Implementar las pantallas estáticas de Login y Activar cuenta, fieles a los mockups y sin autenticación ni persistencia.
@@ -42,15 +42,15 @@ Esta feature no introduce nuevas estructuras de datos ni persistencia. Reutiliza
 
 ## Acceptance criteria
 
-- [ ] `/login` carga sin errores en consola y muestra la estructura del mockup sin el selector “INGRESO COMO”.
-- [ ] En `/login`, los campos de email y contraseña están vacíos y el CTA “Iniciar sesión” navega a `/`.
-- [ ] En `/login`, “Activá tu cuenta” navega a `/activate-account` y “¿Olvidaste tu contraseña?” apunta a `#`.
-- [ ] `/activate-account` carga sin errores en consola y muestra los datos estáticos del mockup: “Mateo · Sala Soles”, código `7K4P9`, email `lucia.fernandez@gmail.com` y consentimiento marcado.
-- [ ] En `/activate-account`, “Activar mi cuenta” navega a `/` y “¿Ya tenés cuenta? Iniciar sesión” navega a `/login`.
-- [ ] Las pantallas son standalone: no renderizan la sidebar ni el `AppShell` de Feed/Niños.
-- [ ] A 375px no hay scroll horizontal y el contenido de ambas pantallas se adapta al ancho disponible.
-- [ ] Todos los identificadores de código están en inglés; la copy visible de UI está en español rioplatense.
-- [ ] `npx tsc --noEmit`, `npx eslint app` y `npm run build` pasan sin errores.
+- [x] `/login` carga sin errores en consola y muestra la estructura del mockup sin el selector "INGRESO COMO".
+- [x] En `/login`, los campos de email y contraseña están vacíos y el CTA "Iniciar sesión" navega a `/`.
+- [x] En `/login`, "Activá tu cuenta" navega a `/activate-account` y "¿Olvidaste tu contraseña?" apunta a `#`.
+- [x] `/activate-account` carga sin errores en consola y muestra los datos estáticos del mockup: "Mateo · Sala Soles", código `7K4P9`, email `lucia.fernandez@gmail.com` y consentimiento marcado.
+- [x] En `/activate-account`, "Activar mi cuenta" navega a `/` y "¿Ya tenés cuenta? Iniciar sesión" navega a `/login`.
+- [x] Las pantallas son standalone: no renderizan la sidebar ni el `AppShell` de Feed/Niños.
+- [x] A 375px no hay scroll horizontal y el contenido de ambas pantallas se adapta al ancho disponible.
+- [x] Todos los identificadores de código están en inglés; la copy visible de UI está en español rioplatense.
+- [x] `npx tsc --noEmit`, `npx eslint app` y `npm run build` pasan sin errores.
 
 ## Decisions
 
