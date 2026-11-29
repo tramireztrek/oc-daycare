@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import {
   KID_ROOMS,
+  getAddKidFormErrors,
+  type AddKidFormErrors,
   type AddKidFormValues,
   type Kid,
 } from "@/lib/kids";
@@ -22,6 +24,12 @@ const INITIAL_VALUES: AddKidFormValues = {
   medicalNotes: "",
 };
 
+const REQUIRED_FIELDS: Array<keyof AddKidFormErrors> = [
+  "fullName",
+  "birthDate",
+  "room",
+];
+
 export function AddKidModal({
   isOpen,
   onClose,
@@ -29,6 +37,7 @@ export function AddKidModal({
   existingIds,
 }: AddKidModalProps) {
   const [values, setValues] = useState<AddKidFormValues>(INITIAL_VALUES);
+  const [errors, setErrors] = useState<AddKidFormErrors>({});
 
   useEffect(() => {
     if (!isOpen) {
@@ -53,18 +62,38 @@ export function AddKidModal({
 
   function handleClose() {
     setValues(INITIAL_VALUES);
+    setErrors({});
     onClose();
   }
 
-  function handleChange(
-    field: keyof AddKidFormValues,
-    value: string,
-  ) {
-    setValues((currentValues) => ({ ...currentValues, [field]: value }));
+  function validateField(field: keyof AddKidFormErrors, nextValues: AddKidFormValues) {
+    const fieldErrors = getAddKidFormErrors(nextValues);
+    setErrors((currentErrors) => ({ ...currentErrors, [field]: fieldErrors[field] }));
+  }
+
+  function handleChange(field: keyof AddKidFormValues, value: string) {
+    setValues((currentValues) => {
+      const nextValues = { ...currentValues, [field]: value };
+      if (field === "fullName" || field === "birthDate" || field === "room") {
+        setErrors((currentErrors) => ({ ...currentErrors, [field]: undefined }));
+      }
+      return nextValues;
+    });
+  }
+
+  function handleBlur(field: keyof AddKidFormErrors) {
+    validateField(field, values);
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const nextErrors = getAddKidFormErrors(values);
+    setErrors(nextErrors);
+
+    if (REQUIRED_FIELDS.some((field) => nextErrors[field])) {
+      return;
+    }
+
     void onSave;
     void existingIds;
   }
@@ -111,9 +140,15 @@ export function AddKidModal({
           <input
             value={values.fullName}
             onChange={(event) => handleChange("fullName", event.target.value)}
+            onBlur={() => handleBlur("fullName")}
             placeholder="Ej. Martina López"
-            className="mb-[18px] w-full rounded-[14px] border-[1.5px] border-[#EADFD0] bg-white px-4 py-[13px] text-[15px] text-ink outline-none placeholder:text-[#B6A99B]"
+            className={`w-full rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] text-[15px] text-ink outline-none placeholder:text-[#B6A99B] ${errors.fullName ? "border-[#E28C7E]" : "border-[#EADFD0]"}`}
           />
+          {errors.fullName ? (
+            <p className="mt-2 mb-[18px] text-[13px] font-semibold text-[#C5413A]">{errors.fullName}</p>
+          ) : (
+            <div className="mb-[18px]" />
+          )}
 
           <div className="mb-[18px] flex flex-col gap-[14px] sm:flex-row">
             <div className="flex-1">
@@ -123,9 +158,14 @@ export function AddKidModal({
               <input
                 value={values.birthDate}
                 onChange={(event) => handleChange("birthDate", event.target.value)}
+                onBlur={() => handleBlur("birthDate")}
                 placeholder="dd/mm/aaaa"
-                className="w-full rounded-[14px] border-[1.5px] border-[#EADFD0] bg-white px-4 py-[13px] text-[15px] text-ink outline-none placeholder:text-[#B6A99B]"
+                inputMode="numeric"
+                className={`w-full rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] text-[15px] text-ink outline-none placeholder:text-[#B6A99B] ${errors.birthDate ? "border-[#E28C7E]" : "border-[#EADFD0]"}`}
               />
+              {errors.birthDate ? (
+                <p className="mt-2 text-[13px] font-semibold text-[#C5413A]">{errors.birthDate}</p>
+              ) : null}
             </div>
             <div className="flex-1">
               <label className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-ink-subtle">
@@ -135,7 +175,8 @@ export function AddKidModal({
                 <select
                   value={values.room}
                   onChange={(event) => handleChange("room", event.target.value)}
-                  className="w-full appearance-none rounded-[14px] border-[1.5px] border-[#EADFD0] bg-white px-4 py-[13px] pr-10 text-[15px] font-bold text-ink outline-none"
+                  onBlur={() => handleBlur("room")}
+                  className={`w-full appearance-none rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] pr-10 text-[15px] font-bold outline-none ${values.room ? "text-ink" : "text-[#B6A99B]"} ${errors.room ? "border-[#E28C7E]" : "border-[#EADFD0]"}`}
                 >
                   <option value="" disabled>
                     Seleccionar sala
@@ -161,6 +202,9 @@ export function AddKidModal({
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </div>
+              {errors.room ? (
+                <p className="mt-2 text-[13px] font-semibold text-[#C5413A]">{errors.room}</p>
+              ) : null}
             </div>
           </div>
 
