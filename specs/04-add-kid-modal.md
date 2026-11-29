@@ -1,6 +1,6 @@
 # SPEC 04 — Modal Agregar niño
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 02
 > **Date:** 2026-11-29
 > **Objective:** Agregar un modal en `/kids` para cargar un nuevo niño con validación frontend y datos en memoria.
@@ -88,19 +88,19 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] En `/kids`, al tocar “Agregar niño” se abre un modal con el layout del mockup y los 5 campos visibles.
-- [ ] El desplegable “SALA” muestra exactamente `Soles`, `Lunas`, `Estrellas` y no tiene sala preseleccionada al abrir el modal.
-- [ ] Al tocar “Guardar” con nombre, fecha o sala vacíos, el modal no se cierra y muestra un error inline para cada campo obligatorio faltante.
-- [ ] La fecha de nacimiento acepta solo `dd/mm/aaaa` real y no futura; fechas con formato inválido, inexistentes o futuras muestran error inline al enviar o al salir del campo.
-- [ ] El error inline de un campo desaparece cuando el usuario modifica ese campo.
-- [ ] “Cancelar”, `Escape` y click en el overlay cierran el modal y descartan los valores ingresados.
-- [ ] Al guardar un formulario válido, el modal se cierra, el formulario se resetea y el nuevo niño aparece en la grilla de `/kids` sin recargar la página.
-- [ ] El niño creado tiene defaults coherentes: slug/id único, inicial, edad calculada, sala elegida, fecha legible, admisión del mes actual, “sin padres vinculados”, sin badge, y alergias/notas según lo ingresado.
-- [ ] La tarjeta del niño creado navega a `/kids/[childId]` y el perfil renderiza con el formato de perfil existente durante la sesión actual.
-- [ ] Al recargar la página, el niño creado desaparece y la lista vuelve a los datos estáticos originales.
-- [ ] A 375px el modal no genera scroll horizontal y los campos/acciones siguen siendo usables.
-- [ ] Todos los identificadores de código están en inglés; la copy visible de UI está en español rioplatense.
-- [ ] `npx tsc --noEmit`, `npx eslint app` y `npm run build` pasan sin errores.
+- [x] En `/kids`, al tocar "Agregar niño" se abre un modal con el layout del mockup y los 5 campos visibles.
+- [x] El desplegable "SALA" muestra exactamente `Soles`, `Lunas`, `Estrellas` y no tiene sala preseleccionada al abrir el modal.
+- [x] Al tocar "Guardar" con nombre, fecha o sala vacíos, el modal no se cierra y muestra un error inline para cada campo obligatorio faltante.
+- [x] La fecha de nacimiento acepta solo `dd/mm/aaaa` real y no futura; fechas con formato inválido, inexistentes o futuras muestran error inline al enviar o al salir del campo.
+- [x] El error inline de un campo desaparece cuando el usuario modifica ese campo.
+- [x] "Cancelar", `Escape` y click en el overlay cierran el modal y descartan los valores ingresados.
+- [x] Al guardar un formulario válido, el modal se cierra, el formulario se resetea y el nuevo niño aparece en la grilla de `/kids` sin recargar la página.
+- [x] El niño creado tiene defaults coherentes: slug/id único, inicial, edad calculada, sala elegida, fecha legible, admisión del mes actual, "sin padres vinculados", sin badge, y alergias/notas según lo ingresado.
+- [x] La tarjeta del niño creado navega a `/kids/[childId]` y el perfil renderiza con el formato de perfil existente durante la sesión actual.
+- [x] Al recargar la página, el niño creado desaparece y la lista vuelve a los datos estáticos originales.
+- [x] A 375px el modal no genera scroll horizontal y los campos/acciones siguen siendo usables.
+- [x] Todos los identificadores de código están en inglés; la copy visible de UI está en español rioplatense.
+- [x] `npx tsc --noEmit`, `npx eslint app` y `npm run build` pasan sin errores.
 
 ## Decisions
 

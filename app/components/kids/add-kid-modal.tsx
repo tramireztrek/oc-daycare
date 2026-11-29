@@ -82,8 +82,12 @@ export function AddKidModal({
     });
   }
 
-  function handleBlur(field: keyof AddKidFormErrors) {
-    validateField(field, values);
+  function handleBlur(
+    field: keyof AddKidFormErrors,
+    event: React.FocusEvent<HTMLInputElement | HTMLSelectElement>,
+  ) {
+    const currentValues = { ...values, [field]: event.target.value };
+    validateField(field, currentValues);
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -143,7 +147,7 @@ export function AddKidModal({
           <input
             value={values.fullName}
             onChange={(event) => handleChange("fullName", event.target.value)}
-            onBlur={() => handleBlur("fullName")}
+            onBlur={(event) => handleBlur("fullName", event)}
             placeholder="Ej. Martina López"
             className={`w-full rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] text-[15px] text-ink outline-none placeholder:text-[#B6A99B] ${errors.fullName ? "border-[#E28C7E]" : "border-[#EADFD0]"}`}
           />
@@ -161,7 +165,7 @@ export function AddKidModal({
               <input
                 value={values.birthDate}
                 onChange={(event) => handleChange("birthDate", event.target.value)}
-                onBlur={() => handleBlur("birthDate")}
+                onBlur={(event) => handleBlur("birthDate", event)}
                 placeholder="dd/mm/aaaa"
                 inputMode="numeric"
                 className={`w-full rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] text-[15px] text-ink outline-none placeholder:text-[#B6A99B] ${errors.birthDate ? "border-[#E28C7E]" : "border-[#EADFD0]"}`}
@@ -178,7 +182,7 @@ export function AddKidModal({
                 <select
                   value={values.room}
                   onChange={(event) => handleChange("room", event.target.value)}
-                  onBlur={() => handleBlur("room")}
+                  onBlur={(event) => handleBlur("room", event)}
                   className={`w-full appearance-none rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] pr-10 text-[15px] font-bold outline-none ${values.room ? "text-ink" : "text-[#B6A99B]"} ${errors.room ? "border-[#E28C7E]" : "border-[#EADFD0]"}`}
                 >
                   <option value="" disabled>
