@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getKids, type Kid } from "@/lib/kids";
 import { AppShell } from "@/app/components/layout/app-shell";
+import { AddKidModal } from "@/app/components/kids/add-kid-modal";
 import { KidCard } from "@/app/components/kids/kid-card";
 import { PlusIcon, SearchIcon } from "@/app/components/ui/icons";
 
@@ -63,15 +64,12 @@ export function KidsPage() {
           ))}
         </div>
       </div>
-      {isAddKidModalOpen ? (
-        <button
-          type="button"
-          aria-label="Cerrar modal"
-          className="fixed inset-0 z-40 bg-black/20"
-          onClick={handleCloseAddKidModal}
-        />
-      ) : null}
-      {void handleAddKid}
+      <AddKidModal
+        isOpen={isAddKidModalOpen}
+        onClose={handleCloseAddKidModal}
+        onSave={handleAddKid}
+        existingIds={kids.map((kid) => kid.id)}
+      />
     </AppShell>
   );
 }
