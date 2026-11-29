@@ -1,10 +1,23 @@
-import { getKids } from "@/lib/kids";
+"use client";
+
+import { useState } from "react";
+import { getKids, type Kid } from "@/lib/kids";
 import { AppShell } from "@/app/components/layout/app-shell";
 import { KidCard } from "@/app/components/kids/kid-card";
 import { PlusIcon, SearchIcon } from "@/app/components/ui/icons";
 
 export function KidsPage() {
-  const kids = getKids();
+  const [kids, setKids] = useState<Kid[]>(() => getKids());
+  const [isAddKidModalOpen, setIsAddKidModalOpen] = useState(false);
+
+  function handleCloseAddKidModal() {
+    setIsAddKidModalOpen(false);
+  }
+
+  function handleAddKid(kid: Kid) {
+    setKids((currentKids) => [...currentKids, kid]);
+    setIsAddKidModalOpen(false);
+  }
 
   return (
     <AppShell>
@@ -18,13 +31,14 @@ export function KidsPage() {
               Niños
             </h1>
           </div>
-          <a
-            href="#"
+          <button
+            type="button"
+            onClick={() => setIsAddKidModalOpen(true)}
             className="flex w-full items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] px-[18px] py-[11px] text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,0.7)] sm:w-auto"
           >
             <PlusIcon stroke="#fff" />
             Agregar niño
-          </a>
+          </button>
         </div>
 
         <div className="mb-[22px] flex items-center gap-[11px] rounded-[14px] border border-surface-border bg-surface px-4 py-3">
@@ -39,7 +53,7 @@ export function KidsPage() {
           <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-ink">
             SALA SOLES
           </span>
-          <span className="text-[13px] text-ink-muted">8 niños</span>
+          <span className="text-[13px] text-ink-muted">{kids.length} niños</span>
           <span className="h-px flex-1 bg-divider" />
         </div>
 
@@ -49,6 +63,15 @@ export function KidsPage() {
           ))}
         </div>
       </div>
+      {isAddKidModalOpen ? (
+        <button
+          type="button"
+          aria-label="Cerrar modal"
+          className="fixed inset-0 z-40 bg-black/20"
+          onClick={handleCloseAddKidModal}
+        />
+      ) : null}
+      {void handleAddKid}
     </AppShell>
   );
 }
