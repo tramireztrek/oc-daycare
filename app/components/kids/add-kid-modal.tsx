@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   KID_ROOMS,
+  createKidFromForm,
   getAddKidFormErrors,
   type AddKidFormErrors,
   type AddKidFormValues,
@@ -94,8 +95,10 @@ export function AddKidModal({
       return;
     }
 
-    void onSave;
-    void existingIds;
+    const kid = createKidFromForm(values, existingIds);
+    onSave(kid);
+    setValues(INITIAL_VALUES);
+    setErrors({});
   }
 
   return (

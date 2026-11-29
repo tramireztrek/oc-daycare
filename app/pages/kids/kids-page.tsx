@@ -2,21 +2,23 @@
 
 import { useState } from "react";
 import { getKids, type Kid } from "@/lib/kids";
+import { addSessionKid, useSessionKids } from "@/lib/kids-session";
 import { AppShell } from "@/app/components/layout/app-shell";
 import { AddKidModal } from "@/app/components/kids/add-kid-modal";
 import { KidCard } from "@/app/components/kids/kid-card";
 import { PlusIcon, SearchIcon } from "@/app/components/ui/icons";
 
 export function KidsPage() {
-  const [kids, setKids] = useState<Kid[]>(() => getKids());
+  const sessionKids = useSessionKids();
   const [isAddKidModalOpen, setIsAddKidModalOpen] = useState(false);
+  const kids = [...getKids(), ...sessionKids];
 
   function handleCloseAddKidModal() {
     setIsAddKidModalOpen(false);
   }
 
   function handleAddKid(kid: Kid) {
-    setKids((currentKids) => [...currentKids, kid]);
+    addSessionKid(kid);
     setIsAddKidModalOpen(false);
   }
 

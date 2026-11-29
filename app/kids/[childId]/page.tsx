@@ -1,7 +1,6 @@
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
-import { getKidById, getKids } from "@/lib/kids";
-import { KidProfilePage } from "@/app/pages/kids/kid-profile-page";
+import { getKids } from "@/lib/kids";
+import { KidProfileRoutePage } from "@/app/pages/kids/kid-profile-route-page";
 
 type KidProfileRouteProps = {
   params: Promise<{ childId: string }>;
@@ -13,13 +12,7 @@ export function generateStaticParams() {
 
 async function KidProfileContent({ params }: { params: Promise<{ childId: string }> }) {
   const { childId } = await params;
-  const kid = getKidById(childId);
-
-  if (!kid) {
-    notFound();
-  }
-
-  return <KidProfilePage kid={kid} />;
+  return <KidProfileRoutePage childId={childId} />;
 }
 
 export default function KidProfileRoute({ params }: KidProfileRouteProps) {
