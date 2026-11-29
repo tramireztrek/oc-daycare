@@ -28,6 +28,42 @@ export type Kid = {
   parents: KidParent[];
 };
 
+export const KID_ROOMS = ["Soles", "Lunas", "Estrellas"] as const;
+
+export type KidRoom = (typeof KID_ROOMS)[number];
+
+export type AddKidFormValues = {
+  fullName: string;
+  birthDate: string;
+  room: "" | KidRoom;
+  allergies: string;
+  medicalNotes: string;
+};
+
+export type AddKidFormErrors = Partial<
+  Record<"fullName" | "birthDate" | "room", string>
+>;
+
+const MONTH_LABELS = [
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic",
+] as const;
+
+const DEFAULT_KID_AVATAR = {
+  avatarColorClass: "bg-[#DCECC8]",
+  avatarTextColorClass: "text-[#5E8B4A]",
+};
+
 export const KIDS: Kid[] = [
   {
     id: "mateo-fernandez",
@@ -265,4 +301,153 @@ export function getKids(): Kid[] {
 
 export function getKidById(childId: string): Kid | undefined {
   return KIDS.find((kid) => kid.id === childId);
+}
+
+export function createKidId(fullName: string, existingIds: string[]): string {
+  const normalized = fullName
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+
+  const baseId = normalized || "nuevo-nino";
+  if (!existingIds.includes(baseId)) {
+    return baseId;
+  }
+
+  let suffix = 2;
+  let candidate = `${baseId}-${suffix}`;
+  while (existingIds.includes(candidate)) {
+    suffix += 1;
+    candidate = `${baseId}-${suffix}`;
+  }
+  return candidate;
+}
+
+export function parseBirthDate(birthDate: string): Date | null {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(birthDate);
+  if (!match) {
+    return null;
+  }
+
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return date;
+}
+
+export function isBirthDateInFuture(date: Date, today: Date = new Date()): boolean {
+  const current = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const birth = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return birth.getTime() > current.getTime();
+}
+
+export function formatBirthDateLabel(date: Date): string {
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = MONTH_LABELS[date.getMonth()];
+  return `${day} ${month} ${date.getFullYear()}`;
+}
+
+export function formatAdmissionLabel(date: Date = new Date()): string {
+  return `${MONTH_LABELS[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+export function calculateAgeLabel(birthDate: Date, today: Date = new Date()): string {
+  let years = today.getFullYear() - birthDate.getFullYear();
+  const monthDiff = today.getMonth() - birthDate.getMonth();
+  const dayDiff = today.getDate() - birthDate.getDate();
+  if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+    years -= 1;
+  }
+  const safeYears = Math.max(0, years);
+  return `${safeYears} ${safeYears === 1 ? "año" : "años"}`;
+}
+
+export function getBirthDateValidationError(
+  birthDate: string,
+  today: Date = new Date(),
+): string | null {
+  if (!birthDate.trim()) {
+    return "Ingresá la fecha de nacimiento.";
+  }
+
+  const parsed = parseBirthDate(birthDate);
+  if (!parsed) {
+    return "Ingresá una fecha válida en formato dd/mm/aaaa.";
+  }
+
+  if (isBirthDateInFuture(parsed, today)) {
+    return "La fecha de nacimiento no puede ser futura.";
+  }
+
+  return null;
+}
+
+export function getAddKidFormErrors(
+  values: AddKidFormValues,
+  today: Date = new Date(),
+): AddKidFormErrors {
+  const errors: AddKidFormErrors = {};
+
+  if (!values.fullName.trim()) {
+    errors.fullName = "Ingresá el nombre completo.";
+  }
+
+  const birthDateError = getBirthDateValidationError(values.birthDate, today);
+  if (birthDateError) {
+    errors.birthDate = birthDateError;
+  }
+
+  if (!values.room) {
+    errors.room = "Seleccioná una sala.";
+  }
+
+  return errors;
+}
+
+export function createKidFromForm(
+  values: AddKidFormValues,
+  existingIds: string[],
+  today: Date = new Date(),
+): Kid {
+  const birthDate = parseBirthDate(values.birthDate);
+  if (!birthDate) {
+    throw new Error("Invalid birth date");
+  }
+
+  const fullName = values.fullName.trim();
+  const allergies = values.allergies.trim();
+  const medicalNotes = values.medicalNotes.trim();
+  const details = [allergies, medicalNotes].filter(Boolean).join(". ");
+
+  return {
+    id: createKidId(fullName, existingIds),
+    name: fullName,
+    initial: fullName.charAt(0).toUpperCase() || "N",
+    ageLabel: calculateAgeLabel(birthDate, today),
+    roomLabel: `Sala ${values.room}`,
+    birthDateLabel: formatBirthDateLabel(birthDate),
+    admissionLabel: formatAdmissionLabel(today),
+    linkedParentsLabel: "sin padres vinculados",
+    avatarColorClass: DEFAULT_KID_AVATAR.avatarColorClass,
+    avatarTextColorClass: DEFAULT_KID_AVATAR.avatarTextColorClass,
+    allergies: {
+      title: "Alergias y notas",
+      description: details ? `${details}.`.replace(/\.\.+$/, ".") : "Sin alergias ni notas registradas.",
+    },
+    parents: [],
+  };
 }
