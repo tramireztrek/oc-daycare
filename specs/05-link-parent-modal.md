@@ -1,6 +1,6 @@
 # SPEC 05 — Modal Vincular padre
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 02, SPEC 04
 > **Date:** 2026-12-17
 > **Objective:** Agregar un modal en el perfil del niño para vincular un padre/madre/tutor con datos mock y alta en memoria.
@@ -84,19 +84,19 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] En `/kids/[childId]`, al tocar “Vincular otro padre” se abre un modal con el layout del mockup y el subtítulo “a {nombre del niño}”.
-- [ ] El modal muestra los campos nombre, email y parentesco, el aviso informativo, el código mock `7K4P9` y el texto “Vence en 7 días”.
-- [ ] El selector de parentesco ofrece exactamente `Mamá`, `Papá`, `Tutor/a` y `Mamá` aparece seleccionada al abrir el modal.
-- [ ] Al enviar con nombre o email vacíos, o con email de formato inválido, el modal no se cierra y muestra error inline en el/los campos inválidos.
-- [ ] El error inline de nombre o email desaparece cuando el usuario modifica ese campo.
-- [ ] La `X`, `Escape` y el click en el overlay cierran el modal y descartan los valores ingresados.
-- [ ] Al guardar un formulario válido, el modal se cierra, el formulario se resetea y el nuevo padre aparece en “PADRES VINCULADOS” del perfil actual sin recargar.
-- [ ] El padre creado queda como pendiente: muestra parentesco con “invitación enviada”, badge `PENDIENTE` e inicial/avatar por defecto coherentes.
-- [ ] El alta funciona para niños estáticos y para niños creados en memoria por el flujo de SPEC 04 durante la misma sesión.
-- [ ] Al recargar la página, el padre agregado desaparece y el perfil vuelve a los datos originales.
-- [ ] A 375px el modal no genera scroll horizontal y los campos/acciones siguen siendo usables.
-- [ ] Todos los identificadores de código están en inglés; la copy visible de UI está en español rioplatense.
-- [ ] `npx tsc --noEmit`, `npx eslint app` y `npm run build` pasan sin errores.
+- [x] En `/kids/[childId]`, al tocar “Vincular otro padre” se abre un modal con el layout del mockup y el subtítulo “a {nombre del niño}”.
+- [x] El modal muestra los campos nombre, email y parentesco, el aviso informativo, el código mock `7K4P9` y el texto “Vence en 7 días”.
+- [x] El selector de parentesco ofrece exactamente `Mamá`, `Papá`, `Tutor/a` y `Mamá` aparece seleccionada al abrir el modal.
+- [x] Al enviar con nombre o email vacíos, o con email de formato inválido, el modal no se cierra y muestra error inline en el/los campos inválidos.
+- [x] El error inline de nombre o email desaparece cuando el usuario modifica ese campo.
+- [x] La `X`, `Escape` y el click en el overlay cierran el modal y descartan los valores ingresados.
+- [x] Al guardar un formulario válido, el modal se cierra, el formulario se resetea y el nuevo padre aparece en “PADRES VINCULADOS” del perfil actual sin recargar.
+- [x] El padre creado queda como pendiente: muestra parentesco con “invitación enviada”, badge `PENDIENTE` e inicial/avatar por defecto coherentes.
+- [x] El alta funciona para niños estáticos y para niños creados en memoria por el flujo de SPEC 04 durante la misma sesión.
+- [x] Al recargar la página, el padre agregado desaparece y el perfil vuelve a los datos originales.
+- [x] A 375px el modal no genera scroll horizontal y los campos/acciones siguen siendo usables.
+- [x] Todos los identificadores de código están en inglés; la copy visible de UI está en español rioplatense.
+- [x] `npx tsc --noEmit`, `npx eslint app` y `npm run build` pasan sin errores.
 
 ## Decisions
 
