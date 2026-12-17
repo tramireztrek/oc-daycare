@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { getKidById } from "@/lib/kids";
-import { useSessionKids } from "@/lib/kids-session";
+import { useSessionKidOverride, useSessionKids } from "@/lib/kids-session";
 import { AppShell } from "@/app/components/layout/app-shell";
 import { KidProfilePage } from "@/app/pages/kids/kid-profile-page";
 
@@ -12,7 +12,9 @@ type KidProfileRoutePageProps = {
 
 export function KidProfileRoutePage({ childId }: KidProfileRoutePageProps) {
   const sessionKids = useSessionKids();
-  const kid = getKidById(childId) ?? sessionKids.find((item) => item.id === childId);
+  const sessionKidOverride = useSessionKidOverride(childId);
+  const kid =
+    sessionKidOverride ?? sessionKids.find((item) => item.id === childId) ?? getKidById(childId);
 
   if (!kid) {
     return (
