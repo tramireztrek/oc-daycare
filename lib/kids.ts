@@ -32,6 +32,10 @@ export const KID_ROOMS = ["Soles", "Lunas", "Estrellas"] as const;
 
 export type KidRoom = (typeof KID_ROOMS)[number];
 
+export const PARENT_RELATIONSHIPS = ["Mamá", "Papá", "Tutor/a"] as const;
+
+export type ParentRelationship = (typeof PARENT_RELATIONSHIPS)[number];
+
 export type AddKidFormValues = {
   fullName: string;
   birthDate: string;
@@ -42,6 +46,16 @@ export type AddKidFormValues = {
 
 export type AddKidFormErrors = Partial<
   Record<"fullName" | "birthDate" | "room", string>
+>;
+
+export type LinkParentFormValues = {
+  fullName: string;
+  email: string;
+  relationship: ParentRelationship;
+};
+
+export type LinkParentFormErrors = Partial<
+  Record<"fullName" | "email" | "relationship", string>
 >;
 
 const MONTH_LABELS = [
@@ -449,5 +463,54 @@ export function createKidFromForm(
       description: details ? `${details}.`.replace(/\.\.+$/, ".") : "Sin alergias ni notas registradas.",
     },
     parents: [],
+  };
+}
+
+const DEFAULT_PARENT_AVATAR_COLOR_CLASS = "bg-[#A9C7E8]";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function createParentId(fullName: string, existingIds: string[]): string {
+  const baseId = createKidId(fullName, existingIds);
+  return baseId === "nuevo-nino" ? createKidId("nuevo-padre", existingIds) : baseId;
+}
+
+export function getLinkParentFormErrors(
+  values: LinkParentFormValues,
+): LinkParentFormErrors {
+  const errors: LinkParentFormErrors = {};
+  const fullName = values.fullName.trim();
+  const email = values.email.trim();
+
+  if (!fullName) {
+    errors.fullName = "Ingresá el nombre.";
+  }
+
+  if (!email) {
+    errors.email = "Ingresá el email.";
+  } else if (!EMAIL_PATTERN.test(email)) {
+    errors.email = "Ingresá un email válido.";
+  }
+
+  if (!PARENT_RELATIONSHIPS.includes(values.relationship)) {
+    errors.relationship = "Seleccioná un parentesco.";
+  }
+
+  return errors;
+}
+
+export function createParentFromForm(
+  values: LinkParentFormValues,
+  existingIds: string[],
+): KidParent {
+  const fullName = values.fullName.trim();
+
+  return {
+    id: createParentId(fullName, existingIds),
+    name: fullName,
+    relationLabel: `${values.relationship} · invitación enviada`,
+    initial: fullName.charAt(0).toUpperCase() || "P",
+    avatarColorClass: DEFAULT_PARENT_AVATAR_COLOR_CLASS,
+    status: "pending",
+    statusLabel: "PENDIENTE",
   };
 }

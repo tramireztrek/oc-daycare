@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import type { Kid } from "@/lib/kids";
+import { useState } from "react";
+import type { Kid, KidParent } from "@/lib/kids";
+import { addParentToKid } from "@/lib/kids-session";
 import { AppShell } from "@/app/components/layout/app-shell";
+import { LinkParentModal } from "@/app/components/kids/link-parent-modal";
 import { PlusIcon, SunIcon } from "@/app/components/ui/icons";
 
 type KidProfilePageProps = {
@@ -8,6 +13,13 @@ type KidProfilePageProps = {
 };
 
 export function KidProfilePage({ kid }: KidProfilePageProps) {
+  const [isLinkParentModalOpen, setIsLinkParentModalOpen] = useState(false);
+
+  function handleSaveParent(parent: KidParent) {
+    addParentToKid(kid.id, parent);
+    setIsLinkParentModalOpen(false);
+  }
+
   return (
     <AppShell>
       <div className="mx-auto w-full max-w-[820px] px-5 pt-[34px] pb-20 sm:px-10">
@@ -146,19 +158,30 @@ export function KidProfilePage({ kid }: KidProfilePageProps) {
                     </span>
                   </div>
                 ))}
-                <a href="#" className="flex items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsLinkParentModalOpen(true)}
+                  className="flex items-center gap-3 pt-2"
+                >
                   <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border-[1.5px] border-dashed border-[#D8CBBA] text-[#B0A290]">
                     <PlusIcon width={18} height={18} strokeWidth={2.2} />
                   </span>
                   <span className="text-[14.5px] font-extrabold text-accent-edit">
                     Vincular otro padre
                   </span>
-                </a>
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <LinkParentModal
+        isOpen={isLinkParentModalOpen}
+        kidName={kid.name}
+        existingParentIds={kid.parents.map((parent) => parent.id)}
+        onClose={() => setIsLinkParentModalOpen(false)}
+        onSave={handleSaveParent}
+      />
     </AppShell>
   );
 }
